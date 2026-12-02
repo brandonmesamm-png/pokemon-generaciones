@@ -6,7 +6,10 @@ Proyecto individual de ciencia de datos del Tecnólogo en Análisis y Desarrollo
 
 ## Propósito
 
-Preparar, limpiar y estructurar con Python y Pandas los datos de los Pokémon de las generaciones 1 a 9, para responder la pregunta analítica del proyecto.
+Analizar con Python, Pandas y Matplotlib los datos de los Pokémon de las generaciones 1 a 9 para responder, con evidencia, si sus estadísticas base han cambiado entre generaciones y cuál cambió más. El proyecto recorre el ciclo completo: pregunta (EV02), fuentes (EV03), diagnóstico de calidad (EV05), preparación (EV07) e informe analítico con apoyo de IA (EV09).
+
+- **Informe analítico:** [`reports/analytical_report.md`](reports/analytical_report.md) ([PDF](reports/analytical_report.pdf))
+- **Bitácora de prompts:** [`prompts.md`](prompts.md)
 
 ## Pregunta analítica
 
@@ -27,19 +30,24 @@ El proyecto usa un solo dataset, por lo que no se combinan tablas: hacerlo habr�
 ```
 pokemon-generaciones/
 ├── README.md
+├── prompts.md                  # bitácora de prompts (EV09)
 ├── .gitignore
 ├── requirements.txt
 ├── data/
 │   ├── raw/
 │   │   └── pokemon_pokeapi.csv
-│   └── processed/              # generados por data_preparation.ipynb
+│   └── processed/              # generados por data_preparation.ipynb y analytical_report.ipynb
 ├── scripts/
 │   └── descargar_pokeapi.py
 ├── notebooks/
 │   ├── data_quality.ipynb      # diagnóstico de calidad (EV05)
-│   └── data_preparation.ipynb  # limpieza, análisis y estructuración (EV07)
+│   ├── data_preparation.ipynb  # limpieza, análisis y estructuración (EV07)
+│   └── analytical_report.ipynb # análisis descriptivo y visual (EV09)
 └── reports/
-    └── data_quality.md         # informe del diagnóstico de calidad
+    ├── data_quality.md         # informe del diagnóstico de calidad (EV05)
+    ├── analytical_report.md    # informe analítico (EV09)
+    ├── analytical_report.pdf
+    └── figures/                # 9 figuras generadas por analytical_report.ipynb
 ```
 
 ## Transformaciones realizadas (`notebooks/data_preparation.ipynb`)
@@ -67,20 +75,29 @@ pokemon-generaciones/
 | `change_indicators.csv` | Cambio entre las generaciones 1 y 9 y tendencia por generación de cada estadística |
 | `cleaning_report.csv` | Filas, columnas, nulos y memoria después de cada paso del pipeline de limpieza |
 | `quality_comparison.csv` | Verificaciones de calidad antes y después del procesamiento |
+| `analysis_stat_changes.csv` | Cambio de cada estadística entre las generaciones 1 y 9, pendiente y rango (EV09) |
+| `analysis_total_by_group.csv` | Total promedio por generación con y sin legendarios y míticos (EV09) |
 
 ## Resultados principales
+
+![Evolución de las estadísticas base promedio por generación](reports/figures/stats_by_generation_lines.png)
+
+![Total promedio con y sin legendarios y míticos](reports/figures/total_with_without_legendaries.png)
 
 - **HP es la estadística que más cambió** entre la generación 1 y la 9: de 64,2 a 77,4 (+13,2 puntos, +20,5 %). El resultado se mantiene sin legendarios ni míticos y con la mediana.
 - **Ataque es la que más sube por generación** (+1,63 puntos por generación frente a +1,08 de HP), por lo que la respuesta depende de cómo se defina el cambio.
 - El aumento del total promedio se debe sobre todo a los Pokémon que no son legendarios ni míticos: de los 49,7 puntos de aumento, 43,5 se mantienen al excluirlos.
-- La proporción de Pokémon con total entre 500 y 599 pasa de 19,9 % en la generación 1 a 42,5 % en la 9.
+- La proporción de Pokémon con total entre 500 y 599 pasa de 19,9 % en la generación 1 a 42,5 % en la 9, y la mediana del total sube de 405 a 488,5.
+- Las diferencias entre las generaciones 1 y 9 son estadísticamente significativas para HP, ataque y total (prueba de permutación, p < 0,01).
+
+El detalle, los hallazgos, las recomendaciones y las limitaciones están en el [informe analítico](reports/analytical_report.md).
 
 ## Limitaciones
 
 - Las estadísticas son las vigentes en PokéAPI, no necesariamente las originales de cada generación.
 - Hay una sola fuente y una sola forma por Pokémon (sin megaevoluciones ni formas regionales).
 - Los valores atípicos se conservaron y falta contrastarlos con una segunda fuente (por ejemplo, Bulbapedia).
-- Los resultados son descriptivos: las generaciones tienen tamaños distintos (de 72 a 156 Pokémon) y no se aplicó ninguna prueba estadística.
+- Los resultados son descriptivos: las generaciones tienen tamaños distintos (de 72 a 156 Pokémon) y la prueba de hipótesis solo compara las generaciones 1 y 9.
 
 ## Cómo reproducir el trabajo (Windows, cmd)
 
@@ -105,11 +122,13 @@ pokemon-generaciones/
 6. Ejecutar los cuadernos completos con *Kernel → Restart Kernel and Run All Cells*:
    - `notebooks/data_quality.ipynb` (diagnóstico)
    - `notebooks/data_preparation.ipynb` (limpieza, análisis y estructuración; genera los archivos de `data/processed/`)
+   - `notebooks/analytical_report.ipynb` (análisis univariado y bivariado; genera las figuras de `reports/figures/`)
 
 ## Flujo de trabajo en Git
 
 - Rama base: `develop`.
 - Rama de trabajo de la preparación de datos: `feature/project-data-preparation`.
+- Rama de trabajo del informe analítico (EV09): `feature/analytical-report`, fusionada en `develop` y luego en `main` con la etiqueta `v1.0.0`.
 - Commits de la actividad:
   - `feat: clean and standardize project data`
   - `feat: implement data filtering and aggregation`
@@ -119,3 +138,5 @@ pokemon-generaciones/
 ## Informes
 
 - Diagnóstico de calidad: [`reports/data_quality.md`](reports/data_quality.md)
+- Informe analítico: [`reports/analytical_report.md`](reports/analytical_report.md) y [`reports/analytical_report.pdf`](reports/analytical_report.pdf)
+- Bitácora de uso de IA: [`prompts.md`](prompts.md)
