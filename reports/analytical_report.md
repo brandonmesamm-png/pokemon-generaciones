@@ -41,7 +41,7 @@ title: "Informe analítico: evolución de las estadísticas base de los Pokémon
 | SP2 | ¿Qué estadística tuvo el mayor cambio, medido como diferencia entre la generación 1 y la 9 y como tendencia por generación? |
 | SP3 | ¿El cambio se mantiene al excluir a los legendarios y míticos? |
 | SP4 | ¿Cómo cambia la distribución del total dentro de cada generación? |
-| SP5 | ¿Qué relación hay entre las seis estadísticas? |
+| SP5 | ¿Las dos estadísticas que más cambian (HP y ataque) están más relacionadas entre sí que con las demás? |
 
 ## 3. Datos
 
@@ -157,7 +157,7 @@ Las generaciones tienen tamaños muy distintos (de 72 Pokémon en la 6 a 156 en 
 
 **Figura 7.** La categoría «muy alto» (500-599) pasa del 19,9 % de los Pokémon en la generación 1 al 42,5 % en la 9, y la categoría «medio» (300-399) cae del 33,1 % al 15,8 %.
 
-**SP5. Relación entre estadísticas.**
+**SP5. Relación entre HP, ataque y las demás estadísticas.**
 
 ![Figura 8. Correlación entre las estadísticas base](figures/stats_correlation_heatmap.png)
 
@@ -165,7 +165,7 @@ Las generaciones tienen tamaños muy distintos (de 72 Pokémon en la 6 a 156 en 
 
 ![Figura 9. Relación entre ataque y HP](figures/attack_vs_hp_scatter.png)
 
-**Figura 9.** HP y ataque tienen una relación positiva moderada (r = 0,48), con mucha dispersión. Los legendarios y míticos se ubican en la zona de ataque y HP altos.
+**Figura 9.** HP y ataque tienen una relación positiva moderada (r = 0,48), con mucha dispersión. Los legendarios y míticos se ubican en la zona de ataque y HP altos. Esa correlación es la más alta de HP con cualquier otra estadística, lo que es coherente con que HP y ataque sean las dos que más cambian entre generaciones, aunque no prueba que una cause la otra.
 
 ### 5.3 Atípicos y prueba de hipótesis
 
