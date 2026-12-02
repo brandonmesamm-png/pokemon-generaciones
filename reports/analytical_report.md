@@ -19,19 +19,19 @@ title: "Informe analítico: evolución de las estadísticas base de los Pokémon
 
 **Pregunta.** ¿Cómo han cambiado las estadísticas base promedio de los Pokémon (HP, ataque, defensa, ataque especial, defensa especial y velocidad) entre generaciones, y cuál de ellas ha tenido el mayor cambio?
 
-**Respuesta.** Las seis estadísticas subieron entre la generación 1 y la 9, y el total promedio pasó de 407,6 a 457,4 puntos (+49,7, +12,2 %). La que más cambió entre esos extremos es **HP**: de 64,2 a 77,4 puntos (+13,2, +20,5 %). Si el cambio se mide como tendencia a lo largo de las nueve generaciones, la que sube más rápido es el **ataque** (+1,63 puntos por generación, frente a +1,08 de HP).
+**Respuesta.** Las seis estadísticas subieron entre la generación 1 y la 9, y el total promedio pasó de 407,6 a 457,4 puntos (+49,7, +12,2 %). La que más cambió es el **ataque**: con la medida recomendada, los Pokémon de las generaciones 7 a 9 tienen 11,5 puntos más que los de las generaciones 1 a 3 (d de Cohen = 0,39), y es también la que más sube por generación (+1,63 puntos). **HP** solo es la primera si se comparan únicamente la generación 1 y la 9 (+13,2 puntos, +20,5 %).
 
 **Hallazgos principales.** El aumento no se debe a los legendarios y míticos: sin ellos se mantiene el 87,5 % del aumento del total. Proviene de que cada generación nueva tiene más Pokémon con total entre 500 y 599 (de 19,9 % en la generación 1 a 42,5 % en la 9). Las diferencias entre la primera y la última generación son estadísticamente significativas para HP, ataque y total.
 
-**Recomendaciones.** Comparar Pokémon de distintas generaciones con la mediana y sin legendarios; al armar equipos competitivos, tener en cuenta que las generaciones recientes ofrecen más opciones en el rango de 500-599 puntos; y validar los resultados con una segunda fuente y con las estadísticas históricas antes de afirmar que hubo un cambio de diseño.
+**Recomendaciones.** Comparar Pokémon de distintas generaciones con la mediana y sin legendarios; al armar equipos competitivos, revisar primero las generaciones 8 y 9, que tienen más Pokémon entre 500 y 599 puntos; y medir el cambio con más de una medida y validarlo con una segunda fuente.
 
 ## 2. Contexto y pregunta analítica
 
-**Problema.** Los videojuegos de Pokémon han publicado nueve generaciones desde 1996, y cada una agrega entre 72 y 156 especies nuevas. Jugadores y diseñadores discuten si los Pokémon nuevos son más poderosos que los antiguos (un fenómeno conocido como *power creep*), pero rara vez con datos.
+**Problema.** Los videojuegos de Pokémon han publicado nueve generaciones desde 1996, y cada una agrega entre 72 y 156 especies nuevas. Jugadores y diseñadores discuten si los Pokémon nuevos son más poderosos que los antiguos (un fenómeno conocido como *power creep*), pero rara vez con datos. Responder esa duda con evidencia, y no con la intuición, es el punto de partida del pensamiento analítico orientado a datos (Provost & Fawcett, 2013).
 
 **Propósito.** Medir si las estadísticas base promedio cambiaron entre generaciones y cuál cambió más, para orientar a jugadores que arman equipos competitivos y a diseñadores interesados en el equilibrio entre versiones.
 
-**Tipo de análisis.** Descriptivo, con un complemento diagnóstico: se revisa si el cambio se explica por los legendarios y míticos o por el diseño de los Pokémon comunes.
+**Tipo de análisis.** Siguiendo la fase de comprensión del negocio de CRISP-DM (Chapman et al., 2000), el análisis es descriptivo, con un complemento diagnóstico: se revisa si el cambio se explica por los legendarios y míticos o por el diseño de los Pokémon comunes.
 
 **Subpreguntas.**
 
@@ -47,7 +47,7 @@ title: "Informe analítico: evolución de las estadísticas base de los Pokémon
 
 ### 3.1 Fuente y confiabilidad
 
-El dataset se descargó de PokéAPI (https://pokeapi.co), una API abierta y comunitaria con datos de los juegos, mediante el script `scripts/descargar_pokeapi.py`. El archivo original (`data/raw/pokemon_pokeapi.csv`) contiene 1025 Pokémon, uno por especie, de las generaciones 1 a 9. En la EV03 se evaluó la fuente: es gratuita, su código tiene licencia BSD-3-Clause y sus datos son prácticamente inmutables. El diagnóstico de calidad (EV05) confirmó que el número de Pokémon por generación coincide con la referencia oficial en las nueve generaciones.
+El dataset se descargó de PokéAPI (PokéAPI, s. f.), una API abierta y comunitaria con datos de los juegos, mediante el script `scripts/descargar_pokeapi.py`. El archivo original (`data/raw/pokemon_pokeapi.csv`) contiene 1025 Pokémon, uno por especie, de las generaciones 1 a 9. En la EV03 se evaluó la fuente: es gratuita, su código tiene licencia BSD-3-Clause y sus datos son prácticamente inmutables. El diagnóstico de calidad (EV05) confirmó que el número de Pokémon por generación coincide con la referencia oficial en las nueve generaciones.
 
 ### 3.2 Diccionario de datos
 
@@ -72,12 +72,12 @@ El dataset se descargó de PokéAPI (https://pokeapi.co), una API abierta y comu
 
 ## 4. Metodología
 
-- **Herramientas:** Python 3, Pandas (carga, `describe`, `value_counts`, `groupby`, `agg`, `pivot_table`, `crosstab`, `corr`), NumPy (pendiente lineal con `polyfit` y prueba de permutación) y Matplotlib (nueve figuras guardadas en `reports/figures/`), en Jupyter.
+- **Herramientas:** Python 3, Pandas (McKinney, 2010, 2022) (carga, `describe`, `value_counts`, `groupby`, `agg`, `pivot_table`, `crosstab`, `corr`), NumPy (Harris et al., 2020) (pendiente lineal con `polyfit` y prueba de permutación) y Matplotlib (Hunter, 2007) (diez figuras guardadas en `reports/figures/`), en Jupyter.
 - **Medidas:** media, mediana, desviación estándar, cuartiles, rango, coeficiente de variación, frecuencias absolutas y relativas, correlación de Pearson y regla del rango intercuartílico para atípicos.
-- **Cambio de una estadística:** se midió de dos formas: la diferencia entre los promedios de la generación 1 y la 9, y la pendiente de la recta ajustada a los nueve promedios.
+- **Cambio de una estadística:** se midió de tres formas: la diferencia entre los promedios de la generación 1 y la 9, la pendiente de la recta ajustada a los nueve promedios y el tamaño del efecto (d de Cohen) entre las generaciones 1-3 y 7-9. Se recomienda la tercera porque usa 690 Pokémon con el mismo peso y expresa el cambio en desviaciones estándar, comparable entre estadísticas.
 - **Prueba de hipótesis:** prueba de permutación de dos colas (10 000 permutaciones, semilla 42) para la diferencia de medias entre las generaciones 1 y 9.
 - **Elección de gráficas (EV08):** histograma para el total (cuantitativa), barras para la categoría de poder (ordinal), líneas para los promedios por generación (orden), boxplot para el total por generación (cuantitativa por categoría), barras apiladas para la composición, mapa de calor y dispersión para la relación entre cuantitativas.
-- **Uso de inteligencia artificial:** se usó Claude (Anthropic) como asistente para proponer las subpreguntas, el diccionario de datos, el código del notebook, las figuras y un primer borrador de este informe a partir de las salidas reales del notebook. Cada cifra se contrastó con las salidas del notebook ejecutado de principio a fin. Los prompts, las técnicas aplicadas y las verificaciones están registrados en la bitácora [`prompts.md`](../prompts.md).
+- **Uso de inteligencia artificial:** se usó Claude (Anthropic, 2026) como asistente para proponer las subpreguntas, el diccionario de datos, el código del notebook, las figuras y un primer borrador de este informe a partir de las salidas reales del notebook. Cada cifra se contrastó con las salidas del notebook ejecutado de principio a fin. Los prompts, las técnicas aplicadas y las verificaciones están registrados en la bitácora [`prompts.md`](../prompts.md).
 
 ## 5. Resultados
 
@@ -179,14 +179,31 @@ HP es la estadística con más atípicos según la regla del rango intercuartíl
 
 Con un nivel de significancia de 0,05 se rechaza la hipótesis de que las medias de la generación 1 y la 9 son iguales en las tres variables.
 
+### 5.4 Medida recomendada del cambio
+
+Como las dos primeras medidas dan respuestas distintas (HP entre extremos, ataque en la pendiente), se calculó una tercera: el tamaño del efecto entre el bloque de generaciones 1-3 (386 Pokémon) y el de 7-9 (304 Pokémon).
+
+| Estadística | Media gen. 1-3 | Media gen. 7-9 | Diferencia | d de Cohen |
+|---|---|---|---|---|
+| Ataque | 71,78 | 83,26 | +11,48 | 0,39 |
+| HP | 66,47 | 74,10 | +7,63 | 0,27 |
+| Defensa | 68,88 | 76,24 | +7,36 | 0,25 |
+| Ataque especial | 66,71 | 73,09 | +6,38 | 0,22 |
+| Velocidad | 64,48 | 70,48 | +6,00 | 0,21 |
+| Defensa especial | 67,84 | 72,18 | +4,34 | 0,16 |
+
+![Figura 10. Tamaño del efecto del cambio entre las generaciones 1-3 y 7-9](figures/stat_effect_size_bars.png)
+
+**Figura 10.** Con la medida recomendada, el ataque es la estadística que más cambió (d = 0,39) y HP queda segunda (d = 0,27). Todos los efectos son pequeños: las generaciones nuevas son más fuertes en promedio, pero la diferencia es menor que la variación entre Pokémon de una misma generación. El resultado coincide con la pendiente y muestra que el liderazgo de HP entre extremos depende del valor alto de la generación 9, que además concentra 4 de los 18 atípicos de HP.
+
 ## 6. Respuesta a la pregunta analítica y hallazgos clave
 
-**Respuesta.** Entre la generación 1 y la 9, las seis estadísticas base promedio aumentaron y el total promedio subió 49,7 puntos (de 407,6 a 457,4). La estadística con el mayor cambio entre los extremos es HP (+13,2 puntos, +20,5 %), resultado que se mantiene con la mediana, sin legendarios ni míticos y sin atípicos. Medido como tendencia por generación, el mayor cambio es el del ataque (+1,63 puntos por generación).
+**Respuesta.** Entre la generación 1 y la 9, las seis estadísticas base promedio aumentaron y el total promedio subió 49,7 puntos (de 407,6 a 457,4). La estadística con el mayor cambio es el **ataque**: es la primera con la medida recomendada (d = 0,39 entre las generaciones 1-3 y 7-9) y con la pendiente por generación (+1,63 puntos). HP es la primera solo si se comparan la generación 1 y la 9 (+13,2 puntos, +20,5 %), un resultado que depende del valor alto de la generación 9.
 
 **Hallazgos clave.**
 
-1. **HP es la estadística que más cambió entre la primera y la última generación.** Evidencia: +13,2 puntos (+20,5 %) en la media y +17 en la mediana; p < 0,001. Implica que los Pokémon recientes aguantan más golpes, lo que puede alargar los combates.
-2. **El ataque es la estadística que sube de forma más sostenida.** Evidencia: pendiente de +1,63 puntos por generación, la mayor de las seis, y rango de 16,5 puntos entre generaciones. Implica que la respuesta a «cuál cambió más» depende de la medida, y que el aumento de HP podría ser una respuesta a un ataque cada vez mayor.
+1. **El ataque es la estadística que más cambió.** Evidencia: d de Cohen de 0,39 entre las generaciones 1-3 y 7-9 (+11,5 puntos), la mayor pendiente por generación (+1,63 puntos) y el mayor rango entre generaciones (16,5 puntos). Implica que el ataque físico es lo que más distingue a los Pokémon recientes; el ataque especial, en cambio, sube poco (d = 0,22).
+2. **HP es la que más cambia entre la primera y la última generación, pero ese resultado depende de la medida.** Evidencia: +13,2 puntos (+20,5 %) en la media y +17 en la mediana entre las generaciones 1 y 9 (p < 0,001), pero solo d = 0,27 entre bloques. Implica que comparar solo dos generaciones puede llevar a una conclusión distinta, y que la respuesta debe darse con más de una medida.
 3. **El aumento viene de los Pokémon comunes, no de los legendarios.** Evidencia: sin legendarios ni míticos se mantiene el 87,5 % del aumento del total. Implica que es un cambio general de diseño y no un efecto de composición.
 4. **Las generaciones recientes tienen más Pokémon fuertes y menos de poder medio.** Evidencia: la categoría 500-599 pasa del 19,9 % al 42,5 %, y la categoría 300-399 cae del 33,1 % al 15,8 %. Implica que el promedio sube porque se desplaza toda la distribución, como confirma la mediana (de 405 a 488,5).
 5. **El aumento no es continuo.** Evidencia: el total se estanca en las generaciones 1 a 3 (403,7-407,6) y sube en saltos en la 4, la 7 y la 9. Implica que el cambio ocurre por etapas de diseño y no de forma gradual.
@@ -194,9 +211,9 @@ Con un nivel de significancia de 0,05 se rechaza la hipótesis de que las medias
 ## 7. Recomendaciones
 
 1. **Para jugadores que arman equipos:** al comparar Pokémon de distintas generaciones, usar la mediana o excluir legendarios, porque el promedio general sobrestima la diferencia en unos 6 puntos del total (hallazgo 3).
-2. **Para equipos competitivos:** revisar primero las generaciones 7 a 9, que concentran la mayor proporción de Pokémon con total entre 500 y 599 (hallazgo 4), y considerar HP y ataque como las estadísticas que más diferencian a los Pokémon recientes (hallazgos 1 y 2).
-3. **Para diseñadores de juegos:** vigilar el crecimiento conjunto de HP y ataque, porque son las estadísticas que más suben y están correlacionadas (r = 0,48); si ambas siguen subiendo, los Pokémon antiguos quedarán en desventaja (hallazgos 1 y 2).
-4. **Para el análisis:** reportar siempre el cambio con dos medidas (extremos y tendencia) y con el tamaño de cada generación, porque la respuesta cambia según la medida (hallazgo 2).
+2. **Para equipos competitivos:** revisar primero las generaciones 8 y 9, que tienen la mayor proporción de Pokémon con total entre 500 y 599 (35,4 % y 42,5 %, hallazgo 4), y considerar el ataque como la estadística que más diferencia a los Pokémon recientes (hallazgo 1).
+3. **Para diseñadores de juegos:** vigilar el crecimiento del ataque y de HP, que son las dos estadísticas que más suben y están correlacionadas entre sí (r = 0,48), para que los Pokémon de generaciones anteriores sigan siendo competitivos (hallazgos 1 y 2).
+4. **Para el análisis:** reportar siempre el cambio con más de una medida (extremos, tendencia y tamaño del efecto) y con el tamaño de cada generación, porque la respuesta cambia según la medida (hallazgo 2).
 
 ## 8. Limitaciones y próximos pasos
 
@@ -217,7 +234,7 @@ Con un nivel de significancia de 0,05 se rechaza la hipótesis de que las medias
 
 ## 9. Referencias
 
-Anthropic. (2026). *Claude* (Opus 5.5) [Modelo de lenguaje de gran tamaño]. https://claude.ai
+Anthropic. (2026). *Claude* (versión Opus 5.5) [Modelo de lenguaje de gran tamaño]. https://claude.ai
 
 Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS.
 
@@ -225,10 +242,10 @@ Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., C
 
 Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
 
+McKinney, W. (2010). Data structures for statistical computing in Python. En S. van der Walt & J. Millman (Eds.), *Proceedings of the 9th Python in Science Conference* (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a
+
 McKinney, W. (2022). *Python for data analysis: Data wrangling with pandas, NumPy, and Jupyter* (3.ª ed.). O'Reilly Media.
 
 PokéAPI. (s. f.). *PokéAPI: The RESTful Pokémon API* [Conjunto de datos]. Recuperado el 2 de noviembre de 2026, de https://pokeapi.co
 
 Provost, F., & Fawcett, T. (2013). *Data science for business: What you need to know about data mining and data-analytic thinking*. O'Reilly Media.
-
-The pandas development team. (2020). *pandas-dev/pandas: Pandas* [Software]. Zenodo. https://doi.org/10.5281/zenodo.3509134

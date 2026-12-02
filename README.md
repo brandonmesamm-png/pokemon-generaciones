@@ -84,8 +84,8 @@ pokemon-generaciones/
 
 ![Total promedio con y sin legendarios y míticos](reports/figures/total_with_without_legendaries.png)
 
-- **HP es la estadística que más cambió** entre la generación 1 y la 9: de 64,2 a 77,4 (+13,2 puntos, +20,5 %). El resultado se mantiene sin legendarios ni míticos y con la mediana.
-- **Ataque es la que más sube por generación** (+1,63 puntos por generación frente a +1,08 de HP), por lo que la respuesta depende de cómo se defina el cambio.
+- **El ataque es la estadística que más cambió** con la medida recomendada: +11,5 puntos entre las generaciones 1-3 y 7-9 (d de Cohen = 0,39), y también es la que más sube por generación (+1,63 puntos).
+- **HP es la que más cambia si solo se comparan la generación 1 y la 9**: de 64,2 a 77,4 (+13,2 puntos, +20,5 %), pero con la medida recomendada queda segunda (d = 0,27). La respuesta depende de cómo se defina el cambio.
 - El aumento del total promedio se debe sobre todo a los Pokémon que no son legendarios ni míticos: de los 49,7 puntos de aumento, 43,5 se mantienen al excluirlos.
 - La proporción de Pokémon con total entre 500 y 599 pasa de 19,9 % en la generación 1 a 42,5 % en la 9, y la mediana del total sube de 405 a 488,5.
 - Las diferencias entre las generaciones 1 y 9 son estadísticamente significativas para HP, ataque y total (prueba de permutación, p < 0,01).
