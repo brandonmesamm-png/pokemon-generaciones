@@ -136,13 +136,14 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, restricciones, formato de salida, autoverificación |
+| Objetivo del prompt | Comprobar que las 5 subpreguntas se respondan solo con las columnas del dataset y que en conjunto respondan la pregunta principal |
+| Evidencia del resultado | Commit `db808f1`; tabla de subpreguntas del notebook (Momento 2) y sección 2 de `reports/analytical_report.md` |
 
 ```text
-
+Actúa como analista de datos senior. Mi proyecto analiza la pregunta: "¿Cómo han cambiado las estadísticas base promedio de los Pokémon (HP, ataque, defensa, ataque especial, defensa especial y velocidad) entre generaciones, y cuál de ellas ha tenido el mayor cambio?". Mi dataset data/processed/pokemon_clean.csv tiene estas columnas: id, nombre, generacion, tipo_1, tipo_2, legendario, mitico, hp, ataque, defensa, ataque_especial, defensa_especial, velocidad, total, especial, doble_tipo, categoria_poder.
+Revisa las 5 subpreguntas del notebook analytical_report.ipynb y dime si cada una se puede responder SOLO con esas columnas y si entre todas responden la pregunta principal. Responde en una tabla con: subpregunta, columnas, ¿se puede responder?, ajuste sugerido. Si alguna sobra o falta, corrígela en el notebook y en el informe.
 ```
 
 **Verificación y ajustes:**
@@ -172,13 +173,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Contexto estructurado, formato de salida, autoverificación |
+| Objetivo del prompt | Verificar el diccionario de datos contra los tipos reales de Pandas |
+| Evidencia del resultado | Commit `cbe03b4`; celda 4 de `notebooks/analytical_report.ipynb` (tabla `diccionario` con la columna `coincide`) |
 
 ```text
-
+Compara el diccionario de datos del notebook analytical_report.ipynb con la salida real de pokemon.dtypes y pokemon.info(). Para cada variable verifica que el tipo en Pandas y el tipo de variable estadística (nominal, ordinal, discreta o continua) sean correctos, y explica en una línea por qué. Responde en una tabla con las columnas: variable, tipo en el diccionario, tipo real, ¿coincide?, justificación. Corrige en el notebook y en el informe lo que no coincida.
 ```
 
 **Verificación y ajustes:**
@@ -223,13 +224,22 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Delimitadores, restricciones, autoverificación |
+| Objetivo del prompt | Revisar y completar las validaciones de la carga del dataset |
+| Evidencia del resultado | Commit `cbe03b4`; celda 5 de `notebooks/analytical_report.ipynb` |
 
 ```text
-
+Revisa el código de validación de la carga que está entre las marcas ###. Dime si alguna validación sobra, si falta alguna importante frente al diccionario de datos y si alguna podría fallar sin razón. Usa solo Pandas y assert, sin librerías nuevas. Si propones cambios, aplícalos en el notebook y vuelve a ejecutarlo completo.
+###
+assert list(pokemon.columns) == columnas_esperadas
+assert pokemon.shape == (1025, 17)
+assert pokemon['id'].is_unique
+assert pokemon['generacion'].between(1, 9).all()
+assert (pokemon[ESTADISTICAS].sum(axis=1) == pokemon['total']).all()
+assert (pokemon['especial'] == (pokemon['legendario'] | pokemon['mitico'])).all()
+assert pokemon['categoria_poder'].notna().all()
+###
 ```
 
 **Verificación y ajustes:**
@@ -274,13 +284,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Few-shot, formato de salida, restricciones |
+| Objetivo del prompt | Redactar la interpretación de las frecuencias de `tipo_1` y `tipo_2` con el mismo estilo de la Figura 2 |
+| Evidencia del resultado | Commit `cbe03b4`; celdas Markdown debajo de las celdas 11 y 12 del notebook |
 
 ```text
-
+Así redacté la interpretación de la Figura 2: "La categoría más frecuente es «alto» (400-499, 32,1 %); la élite (600+) es apenas el 5,9 %." Con ese mismo estilo (una o dos oraciones, con cifras exactas del notebook y sin inventar datos), escribe una interpretación para la tabla de frecuencias de tipo_1 y otra para la tabla de frecuencias de tipo_2 con la categoría "ninguno". Agrégalas en Markdown en el notebook, debajo de cada tabla.
 ```
 
 **Verificación y ajustes:**
@@ -325,13 +335,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Generación de alternativas, cadena de pensamiento (paso a paso) |
+| Objetivo del prompt | Elegir una medida para decidir qué estadística cambió más y calcularla |
+| Evidencia del resultado | Commits `6ee3e87` (celda 32 del notebook, tabla de las 3 medidas) y `216fe8f` (sección 5.4 del informe) |
 
 ```text
-
+En mi análisis, "la estadística que más cambió" depende de la medida: HP gana entre la generación 1 y la 9, y ataque gana en la pendiente por generación. Propón 3 formas distintas de medir cuál estadística cambió más, explica paso a paso las ventajas y desventajas de cada una y recomienda una. Luego agrega al notebook la medida que recomiendes, calculada con Pandas, e interpreta el resultado.
 ```
 
 **Verificación y ajustes:**
@@ -376,13 +386,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Descomposición o encadenamiento de prompts, refinamiento iterativo, restricciones |
+| Objetivo del prompt | Graficar la medida recomendada como Figura 10 y corregir la figura menos legible |
+| Evidencia del resultado | Commit `6ee3e87`; `reports/figures/stat_effect_size_bars.png` (Figura 10, celda 33) y `reports/figures/stats_by_generation_lines.png` (Figura 3 corregida, celda 15) |
 
 ```text
-
+Sobre la medida que agregaste en el prompt anterior, crea una gráfica con Matplotlib que la muestre para las seis estadísticas. Debe tener título numerado como Figura 10, ejes con etiqueta y unidad, y guardarse en reports/figures/ con un nombre en inglés. Después revisa las 10 figuras y dime cuál tiene un problema de legibilidad (etiquetas cortadas, colores confusos, leyenda que tapa datos) y corrígelo.
 ```
 
 **Verificación y ajustes:**
@@ -427,13 +437,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación, contexto estructurado |
+| Objetivo del prompt | Contrastar cada cifra de los hallazgos y las recomendaciones con las salidas del notebook |
+| Evidencia del resultado | Commit `216fe8f`; secciones 6 y 7 de `reports/analytical_report.md` |
 
 ```text
-
+Revisa los 5 hallazgos clave y las 4 recomendaciones de la sección 6 y 7 de reports/analytical_report.md. Para cada cifra, verifica que aparezca igual en una salida del notebook analytical_report.ipynb y dime en qué celda está. Para cada recomendación, verifica que se derive de un hallazgo concreto. Señala cualquier cifra que no coincida o afirmación que los datos no sostengan, y corrígela en el informe.
 ```
 
 **Verificación y ajustes:**
@@ -478,13 +488,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Rol, restricciones, autoverificación |
+| Objetivo del prompt | Revisar el informe frente a la estructura de la guía y las normas APA 7.ª |
+| Evidencia del resultado | Commit `216fe8f`; `reports/analytical_report.md` y `reports/analytical_report.pdf` |
 
 ```text
-
+Actúa como instructor del SENA que evalúa informes analíticos. Revisa reports/analytical_report.md frente a esta lista: portada, resumen ejecutivo de máximo media página, contexto, datos, metodología, resultados con figuras numeradas e interpretadas, respuesta y hallazgos, recomendaciones, limitaciones y referencias en APA 7.ª. Comprueba además que cada referencia exista de verdad y tenga el formato APA correcto. Dime qué falta o está mal y corrígelo; después regenera el PDF.
 ```
 
 **Verificación y ajustes:**
@@ -529,13 +539,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Cadena de pensamiento (paso a paso), formato de salida |
+| Objetivo del prompt | Fusionar las ramas, crear la etiqueta `v1.0.0` y conocer los comandos para publicar |
+| Evidencia del resultado | Fusiones `feature/analytical-report` → `develop` → `main` y etiqueta `v1.0.0` |
 
 ```text
-
+Explícame paso a paso, con los comandos de Git exactos para Windows (cmd), cómo fusionar la rama feature/analytical-report en develop, luego develop en main y crear la etiqueta v1.0.0, y cómo subir todo a GitHub. Para cada comando di qué hace en una línea. Haz la fusión y la etiqueta en el repositorio y entrégame el zip actualizado para que yo haga el push.
 ```
 
 **Verificación y ajustes:**
@@ -580,13 +590,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Rol, formato de salida, restricciones |
+| Objetivo del prompt | Preparar la estructura de la presentación y practicar preguntas del instructor |
+| Evidencia del resultado | Commit `627a3c1`; `docs/presentation_outline.md` |
 
 ```text
-
+Actúa como mi instructor en la sustentación del proyecto. Primero propón la estructura de una presentación de 8 a 10 minutos en 6 diapositivas: título de cada diapositiva, qué figura del proyecto mostrar y qué decir en 2 o 3 viñetas. Después hazme 5 preguntas difíciles sobre el código y las cifras del notebook (incluida la prueba de permutación) y, para cada una, dame la respuesta correcta en máximo 3 líneas.
 ```
 
 **Verificación y ajustes:**
@@ -631,13 +641,13 @@ estos son los materiales adicionales
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Anthropic), modelo Opus 5.5 |
+| Técnica(s) de prompting | Restricciones, autoverificación |
+| Objetivo del prompt | Ejecutar el notebook desde cero y corregir las advertencias |
+| Evidencia del resultado | Commit `4429e4f`; celda 5 del notebook (validación de `id`) |
 
 ```text
-
+Ejecuta el notebook analytical_report.ipynb completo desde cero (reiniciar y ejecutar todo). Si aparece algún error o advertencia (Warning, FutureWarning o DeprecationWarning), cópiame el mensaje exacto, explica la causa y corrígelo sin cambiar los resultados. Si no aparece ninguno, verifica que las funciones de Matplotlib y Pandas que usa el notebook existan en la versión de requirements.txt y dime cuál podría fallar en una versión anterior.
 ```
 
 **Verificación y ajustes:**
@@ -682,17 +692,17 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 
 | Apartado | Zero-shot | Few-shot | Rol | Contexto | Formato | Delimitadores | Restricciones | Paso a paso | Encadenamiento | Iterativo | Autoverificación | Alternativas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Planteamiento | | | | | | | | | | | | |
-| 2. Diccionario de datos | | | | | | | | | | | | |
-| 3. Carga y validación | | | | | | | | | | | | |
-| 4. Análisis univariado | | | | | | | | | | | | |
-| 5. Análisis bivariado | | | | | | | | | | | | |
-| 6. Visualización | | | | | | | | | | | | |
-| 7. Hallazgos | | | | | | | | | | | | |
-| 8. Informe | | | | | | | | | | | | |
-| 9. Repositorio | | | | | | | | | | | | |
-| 10. Sustentación | | | | | | | | | | | | |
-| 11. Depuración | | | | | | | | | | | | |
+| 1. Planteamiento | X |  | X | X | X |  | X |  |  |  | X |  |
+| 2. Diccionario de datos |  |  |  | X | X |  |  |  |  |  | X |  |
+| 3. Carga y validación |  |  |  |  |  | X | X |  |  |  | X |  |
+| 4. Análisis univariado |  | X |  |  | X |  | X |  |  |  |  |  |
+| 5. Análisis bivariado |  |  |  |  |  |  |  | X |  |  |  | X |
+| 6. Visualización |  |  |  |  |  |  | X |  | X | X |  |  |
+| 7. Hallazgos |  |  |  | X |  |  |  |  |  |  | X |  |
+| 8. Informe |  |  | X |  |  |  | X |  |  |  | X |  |
+| 9. Repositorio |  |  |  |  | X |  |  | X |  |  |  |  |
+| 10. Sustentación |  |  | X |  | X |  | X |  |  |  |  |  |
+| 11. Depuración |  |  |  |  |  |  | X |  |  |  | X |  |
 
 ### 12.2 Errores de la IA que detectaste
 
