@@ -130,7 +130,7 @@ vamos a realizar la actividad 9
 estos son los materiales adicionales
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Contrasté las cinco subpreguntas con las columnas disponibles en `pokemon_clean.csv` y con la sección 2 del informe. Las cinco se pueden responder con las variables del dataset: evolución de promedios, cambio por distintas medidas, efecto de legendarios y míticos, distribución del total y correlaciones. No incorporé variables externas que el archivo no contiene.
 
 **Prompt 2:**
 
@@ -146,22 +146,8 @@ Actúa como analista de datos senior. Mi proyecto analiza la pregunta: "¿Cómo 
 Revisa las 5 subpreguntas del notebook analytical_report.ipynb y dime si cada una se puede responder SOLO con esas columnas y si entre todas responden la pregunta principal. Responde en una tabla con: subpregunta, columnas, ¿se puede responder?, ajuste sugerido. Si alguna sobra o falta, corrígela en el notebook y en el informe.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé la tabla de subpreguntas registrada en el notebook y la comparé con la sección correspondiente del informe. Confirmé que se presentan cinco subpreguntas (SP1–SP5) asociadas a columnas y operaciones del dataset. También comprobé que la SP5 se limita a correlaciones entre las seis estadísticas y no plantea relaciones causales.
 
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -182,37 +168,9 @@ Revisa las 5 subpreguntas del notebook analytical_report.ipynb y dime si cada un
 Compara el diccionario de datos del notebook analytical_report.ipynb con la salida real de pokemon.dtypes y pokemon.info(). Para cada variable verifica que el tipo en Pandas y el tipo de variable estadística (nominal, ordinal, discreta o continua) sean correctos, y explica en una línea por qué. Responde en una tabla con las columnas: variable, tipo en el diccionario, tipo real, ¿coincide?, justificación. Corrige en el notebook y en el informe lo que no coincida.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Comparé los tipos y las clasificaciones estadísticas del diccionario con `pokemon.dtypes`/`pokemon.info()` registrados en el notebook y con la tabla del informe. Identifiqué las estadísticas base como enteros (`int16`) y cuantitativas discretas; `generacion` como ordinal; y `tipo_1`/`tipo_2` como categóricas nominales. Interpreté los valores nulos de `tipo_2` como Pokémon de un solo tipo, no como un error que deba eliminarse.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -242,37 +200,9 @@ assert pokemon['categoria_poder'].notna().all()
 ###
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé las validaciones registradas para las columnas esperadas, la forma `(1025, 17)`, la unicidad de `id`, el rango de generaciones (1 a 9), la suma de las seis estadísticas frente a `total`, la equivalencia de `especial` con `legendario` o `mitico` y la ausencia de categorías de poder nulas. También comprobé que la carga utiliza el archivo procesado y no añadí validaciones sobre columnas que no existen.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -293,37 +223,9 @@ assert pokemon['categoria_poder'].notna().all()
 Así redacté la interpretación de la Figura 2: "La categoría más frecuente es «alto» (400-499, 32,1 %); la élite (600+) es apenas el 5,9 %." Con ese mismo estilo (una o dos oraciones, con cifras exactas del notebook y sin inventar datos), escribe una interpretación para la tabla de frecuencias de tipo_1 y otra para la tabla de frecuencias de tipo_2 con la categoría "ninguno". Agrégalas en Markdown en el notebook, debajo de cada tabla.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Contrasté las interpretaciones con las tablas y cifras registradas en el notebook y el informe. Revisé las medidas de media, mediana y desviación estándar de las seis estadísticas, y comprobé que el resumen reporta que ataque tiene la media más alta (77,5) y velocidad la más baja (67,2). Mantuve las interpretaciones de frecuencias dentro de los porcentajes reportados, sin añadir categorías ni cifras externas a las salidas.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -344,37 +246,9 @@ Así redacté la interpretación de la Figura 2: "La categoría más frecuente e
 En mi análisis, "la estadística que más cambió" depende de la medida: HP gana entre la generación 1 y la 9, y ataque gana en la pendiente por generación. Propón 3 formas distintas de medir cuál estadística cambió más, explica paso a paso las ventajas y desventajas de cada una y recomienda una. Luego agrega al notebook la medida que recomiendes, calculada con Pandas, e interpreta el resultado.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Comparé las tres formas de medir el cambio que aparecen en el informe: diferencia entre generaciones 1 y 9, pendiente por generación y tamaño del efecto entre los bloques 1–3 y 7–9. Identifiqué que la medida recomendada es d de Cohen: ataque ocupa el primer lugar (+11,48 puntos; d = 0,39), mientras HP lidera al comparar únicamente los extremos (+13,18 puntos). Conservé esta distinción porque la respuesta depende de la medida utilizada.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -395,37 +269,9 @@ En mi análisis, "la estadística que más cambió" depende de la medida: HP gan
 Sobre la medida que agregaste en el prompt anterior, crea una gráfica con Matplotlib que la muestre para las seis estadísticas. Debe tener título numerado como Figura 10, ejes con etiqueta y unidad, y guardarse en reports/figures/ con un nombre en inglés. Después revisa las 10 figuras y dime cuál tiene un problema de legibilidad (etiquetas cortadas, colores confusos, leyenda que tapa datos) y corrígelo.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé la descripción de la Figura 10 y comprobé que corresponde al tamaño del efecto para las seis estadísticas y que está identificada con la ruta `reports/figures/stat_effect_size_bars.png`. También revisé el registro de las diez figuras exportadas, incluida la comparación por generación. Contrasté la interpretación de la Figura 10 con la tabla: ataque d = 0,39, HP d = 0,27 y defensa especial d = 0,16.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -446,37 +292,9 @@ Sobre la medida que agregaste en el prompt anterior, crea una gráfica con Matpl
 Revisa los 5 hallazgos clave y las 4 recomendaciones de la sección 6 y 7 de reports/analytical_report.md. Para cada cifra, verifica que aparezca igual en una salida del notebook analytical_report.ipynb y dime en qué celda está. Para cada recomendación, verifica que se derive de un hallazgo concreto. Señala cualquier cifra que no coincida o afirmación que los datos no sostengan, y corrígela en el informe.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Contrasté los cinco hallazgos y las cuatro recomendaciones con las cifras de las secciones 5 a 8 del informe. Conservé únicamente conclusiones respaldadas por los resultados: aumento del total de 49,7 puntos, conservación del 87,5 % del aumento al excluir legendarios y míticos, y crecimiento de la categoría 500–599 del 19,9 % al 42,5 %. Revisé que las recomendaciones se vinculen con esos hallazgos y estén formuladas como orientaciones, no como causalidad demostrada.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -497,37 +315,9 @@ Revisa los 5 hallazgos clave y las 4 recomendaciones de la sección 6 y 7 de rep
 Actúa como instructor del SENA que evalúa informes analíticos. Revisa reports/analytical_report.md frente a esta lista: portada, resumen ejecutivo de máximo media página, contexto, datos, metodología, resultados con figuras numeradas e interpretadas, respuesta y hallazgos, recomendaciones, limitaciones y referencias en APA 7.ª. Comprueba además que cada referencia exista de verdad y tenga el formato APA correcto. Dime qué falta o está mal y corrígelo; después regenera el PDF.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé la estructura del informe y confirmé que incluye resumen ejecutivo, contexto, pregunta y subpreguntas, fuente y diccionario de datos, preparación, metodología, resultados con figuras, respuesta, hallazgos, recomendaciones, limitaciones y referencias. Contrasté las cifras del resumen con las tablas de resultados. También revisé que el documento reconozca sus limitaciones: uso de estadísticas vigentes de PokéAPI, una sola fuente, exclusión de formas alternativas y tamaños desiguales por generación.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -548,37 +338,9 @@ Actúa como instructor del SENA que evalúa informes analíticos. Revisa reports
 Explícame paso a paso, con los comandos de Git exactos para Windows (cmd), cómo fusionar la rama feature/analytical-report en develop, luego develop en main y crear la etiqueta v1.0.0, y cómo subir todo a GitHub. Para cada comando di qué hace en una línea. Haz la fusión y la etiqueta en el repositorio y entrégame el zip actualizado para que yo haga el push.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé la estructura del repositorio, sus carpetas, notebooks, archivos de datos procesados, figuras e instrucciones de reproducción. Confirmé en GitHub que hice el push y que están publicadas las ramas `feature/analytical-report` → `develop` → `main`, junto con la etiqueta `v1.0.0`.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -599,37 +361,9 @@ Explícame paso a paso, con los comandos de Git exactos para Windows (cmd), cóm
 Actúa como mi instructor en la sustentación del proyecto. Primero propón la estructura de una presentación de 8 a 10 minutos en 6 diapositivas: título de cada diapositiva, qué figura del proyecto mostrar y qué decir en 2 o 3 viñetas. Después hazme 5 preguntas difíciles sobre el código y las cifras del notebook (incluida la prueba de permutación) y, para cada una, dame la respuesta correcta en máximo 3 líneas.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé el guion de seis diapositivas y la duración prevista de 8 a 10 minutos, y los comparé con el informe y sus figuras. Comprobé que las diapositivas cubren el problema, los datos, la evolución de promedios, la comparación de medidas, el efecto de legendarios y míticos, y las recomendaciones y limitaciones. También revisé que las cinco preguntas de práctica traten el tamaño del efecto, la prueba de permutación, d de Cohen, media frente a mediana y el carácter ordinal de `generacion`.
 
-**Prompt 2:**
 
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -650,37 +384,8 @@ Actúa como mi instructor en la sustentación del proyecto. Primero propón la e
 Ejecuta el notebook analytical_report.ipynb completo desde cero (reiniciar y ejecutar todo). Si aparece algún error o advertencia (Warning, FutureWarning o DeprecationWarning), cópiame el mensaje exacto, explica la causa y corrígelo sin cambiar los resultados. Si no aparece ninguno, verifica que las funciones de Matplotlib y Pandas que usa el notebook existan en la versión de requirements.txt y dime cuál podría fallar en una versión anterior.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté Reiniciar y ejecutar todo y terminó sin errores ni advertencias
 
-**Prompt 2:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
 
 ---
 
@@ -708,30 +413,41 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 
 | Apartado | Qué respondió mal la IA | Cómo lo detectaste | Cómo lo corregiste |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 5. Análisis bivariado | La primera comparación podía llevar a una conclusión distinta según se midiera solo entre generaciones 1 y 9 o mediante la tendencia por generación. No es un error de cálculo, sino una ambigüedad en la definición de «mayor cambio». | Comparé la tabla de cambios entre extremos con la pendiente y con el tamaño del efecto entre los bloques 1–3 y 7–9. HP lidera entre extremos, mientras ataque lidera por pendiente y por d de Cohen. | Se reportaron las tres medidas y se justificó el tamaño del efecto como medida recomendada; se aclaró que la conclusión depende de cómo se defina el cambio. |
+| 2. Diccionario y calidad | No se documentó un error concreto de la IA en el diccionario final. El posible riesgo era tratar los nulos de `tipo_2` como datos faltantes que debían eliminarse. | Revisé que los 499 nulos corresponden a Pokémon de un solo tipo y que el informe explica su significado. | Se conservaron esos nulos en el dataset y se usó la categoría «ninguno» solo en una copia para las tablas de frecuencias. |
+| 7–8. Hallazgos e informe | No quedó registrada una cifra falsa concreta atribuible a la IA en la versión final. | Contrasté las cifras principales con las tablas y salidas citadas del notebook, y revisé que las limitaciones estuvieran expresadas en el informe. | Se conservaron las cifras respaldadas y se explicitó que el análisis es descriptivo y que la prueba de permutación solo compara las generaciones 1 y 9. |
 
 ### 12.3 Reflexión final
 
 Responde en un párrafo cada pregunta:
 
 1. ¿En qué apartados te ayudó más la IA y por qué?
+
+La IA fue especialmente útil en el planteamiento de las cinco subpreguntas, la organización del análisis por generación, la comparación de las medidas de cambio y la redacción del informe. También ayudó a estructurar las figuras y el guion de sustentación. Su aporte fue acelerar la organización y proponer formas de análisis, pero los resultados se contrastaron con las salidas del notebook.
+
 2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.
+
+La autoverificación junto con el contexto estructurado dio mejores resultados porque obligó a relacionar cada conclusión con las columnas y cifras reales del proyecto. Por ejemplo, al preguntar cuál estadística cambió más, una comparación simple entre las generaciones 1 y 9 señalaba a HP; al pedir comparar tres medidas y justificar una recomendación, se observó que ataque lidera por pendiente y por tamaño del efecto (d = 0,39). Así la conclusión quedó más completa y transparente.
+
 3. ¿Qué decisiones del proyecto tomaste tú y no la IA?
+
+La decisión metodológica central fue no presentar una sola cifra sin explicar cómo se definía el cambio. Se decidió reportar la diferencia entre generaciones 1 y 9, la pendiente por generación y el tamaño del efecto, y recomendar esta última medida. También se decidió conservar los valores atípicos porque son valores reales del juego, mantener los nulos de `tipo_2` porque representan Pokémon de un solo tipo y reconocer como limitación que se usó una sola fuente y las estadísticas vigentes.
+
 4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?
+
+Aprendí que una solicitud mejora cuando incluye el objetivo, el contexto del dataset, las columnas disponibles, las restricciones y el formato esperado. También es importante pedir que la respuesta se contraste con resultados concretos y revisar el código y las cifras antes de aceptarlos. La IA puede proponer alternativas, pero la interpretación final y la responsabilidad del proyecto siguen siendo del aprendiz.
 
 ### 12.4 Conversaciones completas (opcional)
 
 | Apartado | Enlace o archivo |
 |---|---|
-| | |
+| No adjunté un enlace compartido ni un archivo de conversaciones completas en esta versión. |
 
 ### 12.5 Declaración de uso responsable
 
 Declaro que los prompts registrados en esta bitácora son los que usé realmente. Verifiqué el código, las cifras y las referencias generadas con IA, y puedo explicar cada parte del proyecto durante la sustentación.
 
-**Nombre del aprendiz:** ______________________ **Fecha:** ______________
+**Nombre del aprendiz:** Brandon Maldonado Mesa  **Fecha:** 2 de diciembre de 2026
 
 > En la lista de referencias del informe, cita el asistente de IA en formato APA 7.ª. Por ejemplo:
 > OpenAI. (2025). *ChatGPT* (versión del 15 de octubre) [Modelo de lenguaje de gran tamaño]. https://chat.openai.com
